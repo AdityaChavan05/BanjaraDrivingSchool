@@ -70,47 +70,21 @@ const otpLimiter = rateLimit({
   message: { error: 'Too many OTP requests. Please wait 2 minutes.' }
 });
 
-app.post('/api/otp/send', otpLimiter, async (req, res) => {
-  const rawPhone = String(req.body.phone || '').replace(/\D/g, '').slice(-10);
-  const role = String(req.body.role || 'visitor');
-  const db = readDb();
+app.post('/api/otp/send', (req, res) => {
+  const cleanPhone = String(req.body.phone || '').replace(/\D/g, '').slice(-10);
+  const role = req.body.role || 'visitor';
+  if (cleanPhone.length !== 10) return res.status(400).json({ error: 'Enter a valid 10-digit mobile number.' });
 
-  if (rawPhone.length !== 10) {
-    return res.status(400).json({ error: 'Enter a valid 10-digit mobile number.' });
-  }
-  if (role === 'admin' && !ADMIN_PHONES.includes(rawPhone)) {
-    return res.status(403).json({ error: 'This mobile number is not authorized for Admin access.' });
-  }
-  if (role === 'trainer') {
-    const tr = (db.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(rawPhone));
-    if (!tr) return res.status(404).json({ error: 'Mobile number not registered under any Trainer.' });
-  }
-  if (role === 'student') {
-    const stu = (db.students || []).find(s => String(s.phone || '').replace(/\D/g, '').endsWith(rawPhone));
-    if (!stu) return res.status(404).json({ error: 'No enrolled student found with this mobile number.' });
+  if (role === 'admin') {
+    const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959,7619279929,9731444704').split(',').map(p => p.trim());
+    if (!allowedAdmins.includes(cleanPhone)) return res.status(403).json({ error: 'Not an authorized Admin mobile number.' });
   }
 
-  const code = String(crypto.randomInt(100000, 999999));
-  otpStore.set(rawPhone, { code, role, expiresAt: Date.now() + 3 * 60 * 1000, attempts: 0 });
-  console.log(`[OTP] Role: ${role.toUpperCase()} | Mobile: +91-${rawPhone} | Code: ${code}`);
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  global._otpStore = global._otpStore || {};
+  global._otpStore[cleanPhone] = { code, expires: Date.now() + 5 * 60 * 1000 };
 
-  if (process.env.FAST2SMS_API_KEY) {
-    try {
-      await fetch('https://www.fast2sms.com/dev/bulkV2', {
-        method: 'POST',
-        headers: { authorization: process.env.FAST2SMS_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ route: 'otp', variables_values: code, numbers: rawPhone })
-      });
-    } catch (e) {
-      console.error('SMS Gateway Error:', e.message);
-    }
-  }
-
-  return res.json({
-    success: true,
-    message: `6-digit OTP sent to +91-${rawPhone}`,
-    devOtp: process.env.FAST2SMS_API_KEY ? undefined : code
-  });
+  return res.json({ success: true, devOtp: code, message: `OTP Generated: ${code}` });
 });
 
 app.post('/api/otp/verify', otpLimiter, (req, res) => {

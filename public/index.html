@@ -3683,57 +3683,51 @@
         }
 
         async function requestBackendOtp(role, phoneInputId, rowId, hintId, codeInputId) {
-            const rawPhone = String(document.getElementById(phoneInputId)?.value || '').replace(/\D/g, '').slice(-10);
-            if (rawPhone.length !== 10) {
-                showToast('Enter a valid 10-digit Indian mobile number.');
-                return;
-            }
-            if (role === 'admin' && !['9632712034', '6364777959', '7619279929', '9731444704'].includes(rawPhone)) {
-                showToast('This mobile number is not authorized for Admin access.');
-                return;
-            }
-            if (role === 'trainer') {
-                const tr = (state.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(rawPhone));
-                if (!tr) { showToast('Mobile number not registered under any Trainer.'); return; }
-            }
-            if (role === 'student') {
-                const stu = (state.students || []).find(s => String(s.phone || '').replace(/\D/g, '').endsWith(rawPhone));
-                if (!stu) { showToast('No enrolled student found with this mobile number.'); return; }
-            }
-
+            const phone = document.getElementById(phoneInputId)?.value.trim() || '';
             try {
-                await window.sendRealFirebaseSms(rawPhone);
+                const res = await fetch('/api/otp/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, role })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Failed to generate OTP');
+                    return;
+                }
                 document.getElementById(rowId)?.classList.remove('hidden');
                 const hintEl = document.getElementById(hintId);
-                if (hintEl) hintEl.textContent = `Real SMS OTP sent to +91-${rawPhone}. Check your phone messages.`;
-                if (document.getElementById(codeInputId)) document.getElementById(codeInputId).value = '';
-                showToast(`Real SMS OTP sent to +91-${rawPhone}!`);
-            } catch (err) {
-                if (window.fbRecaptchaVerifier) {
-                    window.fbRecaptchaVerifier.clear();
-                    window.fbRecaptchaVerifier = null;
+                if (hintEl) hintEl.textContent = data.devOtp ? `OTP Sent! Code: ${data.devOtp}` : data.message;
+                if (data.devOtp && document.getElementById(codeInputId)) {
+                    document.getElementById(codeInputId).value = data.devOtp;
                 }
-                showToast('SMS Error: ' + (err.message || 'Unable to send real SMS OTP'));
+                showToast(data.message);
+            } catch (err) {
+                showToast('Unable to reach server for OTP.');
             }
         }
 
         async function verifyBackendOtp(role, phoneInputId, codeInputId) {
-            const rawPhone = String(document.getElementById(phoneInputId)?.value || '').replace(/\D/g, '').slice(-10);
-            const code = String(document.getElementById(codeInputId)?.value || '').trim();
-            if (code.length !== 6) {
-                showToast('Enter the 6-digit OTP received via SMS.');
-                return;
-            }
-
+            const phone = document.getElementById(phoneInputId)?.value.trim() || '';
+            const code = document.getElementById(codeInputId)?.value.trim() || '';
             try {
-                const apiData = await window.verifyRealFirebaseSms(rawPhone, code, role);
-                if (apiData && apiData.token) sessionStorage.setItem('banjara_jwt', apiData.token);
+                const res = await fetch('/api/otp/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, code, role })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showToast(data.error || 'Invalid OTP');
+                    return;
+                }
+                if (data.token) sessionStorage.setItem('banjara_jwt', data.token);
 
                 if (role === 'admission') {
                     admOtpVerified = true;
                     const hintEl = document.getElementById('adm-otp-hint');
-                    if (hintEl) hintEl.textContent = '✅ Mobile Number Verified via SMS!';
-                    showToast('Mobile Number Verified!');
+                    if (hintEl) hintEl.textContent = '✅ Mobile Number OTP Verified!';
+                    showToast('Mobile OTP Verified!');
                     return;
                 }
 
@@ -3742,29 +3736,31 @@
                     state.adminLoggedIn = true;
                     document.getElementById('header-role-label').textContent = '🛡️ Admin';
                     navigateTo('admin');
-                    showToast('Admin Real SMS OTP Verified!');
+                    showToast('Admin OTP Verified!');
                 } else if (role === 'trainer') {
-                    const tr = (state.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(rawPhone)) || state.trainers[0];
+                    const cleanPhone = phone.replace(/\D/g, '').slice(-10);
+                    const tr = (state.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(cleanPhone)) || state.trainers[0];
                     state.activeTrainerId = tr.id;
                     state.trainerLoggedIn = true;
                     document.getElementById('header-role-label').textContent = `🚘 ${tr.name}`;
                     navigateTo('trainer');
-                    showToast(`Trainer SMS OTP Verified! Welcome ${tr.name}.`);
+                    showToast(`Trainer OTP Verified! Welcome ${tr.name}.`);
                 } else if (role === 'student') {
-                    const stu = (state.students || []).find(s => String(s.phone || '').replace(/\D/g, '').endsWith(rawPhone));
+                    const cleanPhone = phone.replace(/\D/g, '').slice(-10);
+                    const stu = (state.students || []).find(s => String(s.phone || '').replace(/\D/g, '').endsWith(cleanPhone));
                     if (!stu) { showToast('No enrolled student found with this mobile number.'); return; }
                     state.activeStudentId = stu.id;
                     state.studentLoggedIn = true;
                     document.getElementById('header-role-label').textContent = `🎓 ${stu.id}`;
                     navigateTo('student');
-                    showToast(`Student SMS OTP Verified! Welcome ${stu.name}.`);
+                    showToast(`Student OTP Verified! Welcome ${stu.name}.`);
                 } else {
                     document.getElementById('header-role-label').textContent = '👤 Visitor (Verified)';
                     navigateTo('gallery');
-                    showToast('Visitor SMS OTP Verified!');
+                    showToast('Visitor OTP Verified!');
                 }
             } catch (err) {
-                showToast(err.message || 'Invalid or expired 6-digit SMS OTP.');
+                showToast('OTP verification failed.');
             }
         }
 
