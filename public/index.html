@@ -6381,6 +6381,53 @@
         window.fbAuth.languageCode = 'en';
         window.fbConfirmationResults = {};
     </script>
+    <div id="firebase-recaptcha-container"></div>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhtOScDOyxaJjahcv89f57AHc9jsqIGAk",
+            authDomain: "banjara-driving-school-18628.firebaseapp.com",
+            projectId: "banjara-driving-school-18628",
+            storageBucket: "banjara-driving-school-18628.firebasestorage.app",
+            messagingSenderId: "17967303571",
+            appId: "1:17967303571:web:f3e7c5f4889c3892813666"
+        };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        window.fbAuth = firebase.auth();
+        window.fbAuth.languageCode = 'en';
+        window.fbConfirmationResults = {};
+
+        window.sendRealFirebaseSms = async function(rawPhone) {
+            if (!window.fbRecaptchaVerifier) {
+                window.fbRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('firebase-recaptcha-container', {
+                    size: 'invisible'
+                });
+            }
+            const confirmationResult = await window.fbAuth.signInWithPhoneNumber('+91' + rawPhone, window.fbRecaptchaVerifier);
+            window.fbConfirmationResults[rawPhone] = confirmationResult;
+            return confirmationResult;
+        };
+
+        window.verifyRealFirebaseSms = async function(rawPhone, code, role) {
+            const confirmation = window.fbConfirmationResults[rawPhone];
+            if (!confirmation) throw new Error('Please click Send OTP first.');
+            const userCred = await confirmation.confirm(code);
+            const idToken = await userCred.user.getIdToken();
+            delete window.fbConfirmationResults[rawPhone];
+
+            const apiBase = window.location.hostname.includes('netlify.app') ? 'https://banjaradrivingschool.onrender.com' : '';
+            const apiRes = await fetch(`${apiBase}/api/auth/firebase-sms`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idToken, role, phone: rawPhone })
+            });
+            const apiData = await apiRes.json();
+            if (!apiRes.ok) throw new Error(apiData.error || 'Server verification failed.');
+            if (apiData.token && window.BanjaraAPI) window.BanjaraAPI.setToken(apiData.token);
+            return apiData;
+        };
+    </script>
 </body>
 </html>
 
