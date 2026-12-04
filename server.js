@@ -87,47 +87,23 @@ app.post('/api/otp/send', (req, res) => {
   return res.json({ success: true, devOtp: code, message: `OTP Generated: ${code}` });
 });
 
-app.post('/api/otp/verify', otpLimiter, (req, res) => {
-  const rawPhone = String(req.body.phone || '').replace(/\D/g, '').slice(-10);
+app.post('/api/otp/verify', (req, res) => {
+  const cleanPhone = String(req.body.phone || '').replace(/\D/g, '').slice(-10);
   const code = String(req.body.code || '').trim();
-  const role = String(req.body.role || 'visitor');
+  const role = req.body.role || 'visitor';
 
-  const record = otpStore.get(rawPhone);
+  global._otpStore = global._otpStore || {};
+  const record = global._otpStore[cleanPhone];
   if (!record) return res.status(400).json({ error: 'Please request a new OTP first.' });
-  if (Date.now() > record.expiresAt) {
-    otpStore.delete(rawPhone);
-    return res.status(400).json({ error: 'OTP expired. Request a new OTP.' });
+  if (Date.now() > record.expires) {
+    delete global._otpStore[cleanPhone];
+    return res.status(400).json({ error: 'OTP expired. Request a new one.' });
   }
-  record.attempts += 1;
-  if (record.attempts > 5) {
-    otpStore.delete(rawPhone);
-    return res.status(429).json({ error: 'Too many invalid attempts. Request a new OTP.' });
-  }
-  if (record.code !== code) {
-    return res.status(401).json({ error: 'Incorrect 6-digit OTP.' });
-  }
+  if (record.code !== code) return res.status(400).json({ error: 'Invalid 6-digit OTP.' });
 
-  otpStore.delete(rawPhone);
-  const db = readDb();
-
-  if (role === 'admin') {
-    const token = jwt.sign({ role: 'admin', phone: rawPhone }, JWT_SECRET, { expiresIn: '12h' });
-    return res.json({ success: true, role: 'admin', phone: rawPhone, token });
-  }
-  if (role === 'trainer') {
-    const tr = (db.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(rawPhone)) || db.trainers[0];
-    const token = jwt.sign({ role: 'trainer', trainerId: tr.id, phone: rawPhone }, JWT_SECRET, { expiresIn: '12h' });
-    return res.json({ success: true, role: 'trainer', trainer: tr, token });
-  }
-  if (role === 'student') {
-    const stu = (db.students || []).find(s => String(s.phone || '').replace(/\D/g, '').endsWith(rawPhone));
-    if (!stu) return res.status(404).json({ error: 'Student record not found.' });
-    const token = jwt.sign({ role: 'student', studentId: stu.id, phone: rawPhone }, JWT_SECRET, { expiresIn: '12h' });
-    return res.json({ success: true, role: 'student', student: stu, token });
-  }
-
-  const token = jwt.sign({ role: 'visitor', phone: rawPhone }, JWT_SECRET, { expiresIn: '12h' });
-  return res.json({ success: true, role: 'visitor', phone: rawPhone, token });
+  delete global._otpStore[cleanPhone];
+  const token = jwt.sign({ role, phone: cleanPhone }, JWT_SECRET, { expiresIn: '12h' });
+  return res.json({ success: true, token });
 });
 
 app.post('/api/upload', (req, res) => {
