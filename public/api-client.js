@@ -21,7 +21,8 @@ const BanjaraAPI = {
   async request(endpoint, options = {}) {
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
     if (this.token) headers.Authorization = `Bearer ${this.token}`;
-    const res = await fetch(endpoint, { ...options, headers });
+    const fullUrl = endpoint.startsWith('/api/') && window.BACKEND_API_URL ? window.BACKEND_API_URL + endpoint : endpoint;
+    const res = await fetch(fullUrl, { ...options, headers });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Security/Server error');
     return data;

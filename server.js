@@ -8,6 +8,16 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const jwt = require('jsonwebtoken');
 
+const admin = require('firebase-admin');
+if (!admin.apps.length && process.env.FIREBASE_PROJECT_ID) {
+  admin.initializeApp({
+    credential: admin.credential.cert({
+      projectId: process.env.FIREBASE_PROJECT_ID,
+      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+      privateKey: (process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\n/g, '\n')
+    })
+  });
+}
 const app = express();
 const DB_FILE = path.join(__dirname, 'database.json');
 
@@ -178,6 +188,28 @@ app.post('/api/db/sync', (req, res) => {
   const merged = { ...current, ...(req.body || {}), updatedAt: new Date().toISOString() };
   writeDb(merged);
   return res.json({ success: true, updatedAt: merged.updatedAt });
+});
+
+app.post('/api/auth/firebase-sms', async (req, res) => {
+  try {
+    const { idToken, role, phone } = req.body;
+    if (!idToken) return res.status(400).json({ error: 'Missing Firebase ID token.' });
+
+    const decoded = await admin.auth().verifyIdToken(idToken);
+    const verifiedPhone = String(decoded.phone_number || phone || '').replace(/\D/g, '').slice(-10);
+
+    if (role === 'admin') {
+      const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959,7619279929,9731444704').split(',').map(p => p.trim());
+      if (!allowedAdmins.includes(verifiedPhone)) {
+        return res.status(403).json({ error: 'Mobile number not authorized for Admin.' });
+      }
+    }
+
+    const token = jwt.sign({ role: role || 'visitor', phone: verifiedPhone }, JWT_SECRET, { expiresIn: '12h' });
+    return res.json({ success: true, token, phone: verifiedPhone });
+  } catch (err) {
+    return res.status(401).json({ error: 'Invalid Firebase SMS token: ' + err.message });
+  }
 });
 
 app.get('*', (req, res) => {
