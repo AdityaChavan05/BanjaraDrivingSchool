@@ -1,0 +1,991 @@
+{
+    "nextBillNumber":  3800,
+    "students":  [
+
+                 ],
+    "trainers":  [
+                     {
+                         "id":  "tr-roshan",
+                         "loginId":  "TR-101",
+                         "loginPass":  "Roshan@101",
+                         "name":  "Roshan Chavan",
+                         "car":  "Kia Seltos (Petrol - Manual)",
+                         "branch":  "Banjara Driving School — New Thippasandra Main Road",
+                         "education":  "B.Com \u0026 Certified LMV Driving Instructor",
+                         "languages":  "Kannada, Hindi, English, Banjara",
+                         "place":  "Kalaburagi / Bengaluru",
+                         "phone":  "9731444604",
+                         "experience":  "8 Years",
+                         "photo":  "/uploads/trainers/roshan-chavan.jpg",
+                         "carPhoto":  ""
+                     },
+                     {
+                         "id":  "tr-ajay",
+                         "loginId":  "TR-102",
+                         "loginPass":  "Ajay@102",
+                         "name":  "Ajay Rathod",
+                         "car":  "Hyundai i20 (Petrol - Manual)",
+                         "branch":  "Banjara Driving School — New Thippasandra Main Road",
+                         "education":  "Diploma in Automobile Engineering",
+                         "languages":  "Kannada, Hindi, English, Telugu",
+                         "place":  "Bidar / Bengaluru",
+                         "phone":  "9731444604",
+                         "experience":  "7 Years",
+                         "photo":  "",
+                         "carPhoto":  ""
+                     },
+                     {
+                         "id":  "tr-tirupati",
+                         "loginId":  "TR-103",
+                         "loginPass":  "Tirupati@103",
+                         "name":  "Tirupati Jadhav",
+                         "car":  "Tata Nexon (Petrol - Manual)",
+                         "branch":  "Hi Banjara Driving School — Cambridge Layout Halasuru",
+                         "education":  "B.A. \u0026 RTO Defensive Driving Certified",
+                         "languages":  "Kannada, Hindi, Marathi, English",
+                         "place":  "Vijayapura / Bengaluru",
+                         "phone":  "9731444704",
+                         "experience":  "9 Years",
+                         "photo":  "/uploads/trainers/tirupati-jadhav.png",
+                         "carPhoto":  ""
+                     },
+                     {
+                         "id":  "tr-rohit",
+                         "loginId":  "TR-104",
+                         "loginPass":  "Rohit@104",
+                         "name":  "Rohit Rathod",
+                         "car":  "Honda Amaze (Diesel - Manual)",
+                         "branch":  "Hi Banjara Driving School — Cambridge Layout Halasuru",
+                         "education":  "B.Sc. \u0026 Certified Highway Training Specialist",
+                         "languages":  "Kannada, Hindi, English, Tamil",
+                         "place":  "Yadgir / Bengaluru",
+                         "phone":  "9731444704",
+                         "experience":  "6 Years",
+                         "photo":  "",
+                         "carPhoto":  ""
+                     }
+                 ],
+    "petrolRequests":  [
+
+                       ],
+    "slotChangeRequests":  [
+
+                           ],
+    "attendanceEditRequests":  [
+
+                               ],
+    "reviews":  [
+                    {
+                        "id":  "rev-1",
+                        "author":  "Pranav Rao (Student — Banjara Driving School)",
+                        "rating":  5,
+                        "text":  "Completed my LMV(CAR)+MCB — 10hr training + License package at New Thippasandra Main Road with Roshan Chavan. Got my LL in 15 mins same day and DL in 52 days!",
+                        "date":  "2026-12-04",
+                        "photo":  ""
+                    },
+                    {
+                        "id":  "rev-2",
+                        "author":  "Sneha Kulkarni (Student — Hi Banjara Driving School)",
+                        "rating":  5,
+                        "text":  "Learned driving at Hi Banjara Driving School Cambridge Layout Halasuru with Tirupati Jadhav. Very patient teaching on Tata Nexon and smooth RTO test process!",
+                        "date":  "2026-12-04",
+                        "photo":  ""
+                    }
+                ],
+    "galleryItems":  [
+
+                     ],
+    "plans":  [
+                  {
+                      "id":  "lic-1",
+                      "category":  "cat1",
+                      "catLabel":  "License",
+                      "badge":  "LL 15m • DL 50–55d",
+                      "name":  "1. Motor Cycle without gear",
+                      "classes":  "Fast-track LLR (15 mins same day) \u0026 Permanent Scooter DL (50–55 days).",
+                      "priceINR":  3500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "lic-2",
+                      "category":  "cat1",
+                      "catLabel":  "License",
+                      "badge":  "LL 15m • DL 50–55d",
+                      "name":  "2. Motor Cycle with Gear",
+                      "classes":  "End-to-end geared motorcycle license processing \u0026 RTO 8-track test support.",
+                      "priceINR":  3500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "lic-3",
+                      "category":  "cat1",
+                      "catLabel":  "License",
+                      "badge":  "LL 15m • DL 50–55d",
+                      "name":  "3. Light Motor Vehicle (CAR)",
+                      "classes":  "Complete 4-wheeler LMV license documentation, slot booking \u0026 RTO test assistance.",
+                      "priceINR":  4000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "lic-4",
+                      "category":  "cat1",
+                      "catLabel":  "License",
+                      "badge":  "★ Recommended Dual DL",
+                      "name":  "4. Motor Cycle + LMV(NT) CAR",
+                      "classes":  "Combined Two-Wheeler \u0026 Non-Transport Car license processing in a single package.",
+                      "priceINR":  6500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "lic-5",
+                      "category":  "cat1",
+                      "catLabel":  "License",
+                      "badge":  "Global Driving",
+                      "name":  "5. International DL",
+                      "classes":  "Hassle-free International Driving Permit (IDP) documentation for overseas travel.",
+                      "priceINR":  8500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "lic-6",
+                      "category":  "cat1",
+                      "catLabel":  "License",
+                      "badge":  "Commercial Badge",
+                      "name":  "6. LMV CAB (BADGE)",
+                      "classes":  "Authorized commercial transport \u0026 cab driver badge endorsement assistance.",
+                      "priceINR":  6500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-1",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "90 Days Validity",
+                      "name":  "1. M/C(A) — 10hr training",
+                      "classes":  "10-hour intensive gearless scooter training • Valid 90 days.",
+                      "priceINR":  5000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-2",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "90 Days Validity",
+                      "name":  "2. M/C(B) — 10hr training",
+                      "classes":  "10-hour hands-on clutch, gear shifting \u0026 city road confidence • Valid 90 days.",
+                      "priceINR":  5000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-3",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "90 Days Validity",
+                      "name":  "3. LMV(CAR) — 10hr training",
+                      "classes":  "10-hour focused 4-wheeler training covering steering, clutch \u0026 city turns • Valid 90 days.",
+                      "priceINR":  5000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-4",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "90 Days Validity",
+                      "name":  "4. LMV(CAR) — 20hr training",
+                      "classes":  "20-hour comprehensive driving program including peak traffic \u0026 parking • Valid 90 days.",
+                      "priceINR":  9000,
+                      "customDiscountINR":  0,
+                      "hours":  20,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-5",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "90 Days Validity",
+                      "name":  "5. LMV(CAR) — 30hr training",
+                      "classes":  "30-hour complete beginner-to-highway mastery • Valid 90 days.",
+                      "priceINR":  13000,
+                      "customDiscountINR":  0,
+                      "hours":  30,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-6",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "★ Recommended SUV",
+                      "name":  "6. KIA Seltos — 10hr training",
+                      "classes":  "10-hour premium SUV practical sessions on dual-control Kia Seltos • Valid 90 days.",
+                      "priceINR":  6500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-7",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "SUV • 90 Days Valid",
+                      "name":  "7. KIA Seltos — 20hr training",
+                      "classes":  "20-hour advanced SUV handling, reverse bay parking \u0026 ORR confidence • Valid 90 days.",
+                      "priceINR":  12000,
+                      "customDiscountINR":  0,
+                      "hours":  20,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "trn-8",
+                      "category":  "cat2",
+                      "catLabel":  "Training",
+                      "badge":  "SUV • 90 Days Valid",
+                      "name":  "8. KIA Seltos — 30hr training",
+                      "classes":  "30-hour flagship Kia Seltos mastery for total city \u0026 highway command • Valid 90 days.",
+                      "priceINR":  18000,
+                      "customDiscountINR":  0,
+                      "hours":  30,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-1",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "90d Valid • DL Incl.",
+                      "name":  "1. Motor Cycle without Gear — 10hr training",
+                      "classes":  "10hr scooter sessions (90d valid) + LL (15m) \u0026 Permanent DL (50–55d) with RTO fees.",
+                      "priceINR":  8000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-2",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "90d Valid • DL Incl.",
+                      "name":  "2. Motor Cycle with Gear — 10hr training",
+                      "classes":  "10hr geared bike road training (90d valid) + RTO license \u0026 government fees included.",
+                      "priceINR":  8000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-3",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "🔥 HIGHLY RECOMMENDED",
+                      "name":  "3. LMV(CAR)+MCB — 10hr training",
+                      "classes":  "10hr Car + Geared Bike dual training (90d valid) with both licenses \u0026 RTO fees covered.",
+                      "priceINR":  11000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  true,
+                      "highlyRecommended":  true
+                  },
+                  {
+                      "id":  "tl-4",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "★ Recommended Pick",
+                      "name":  "4. LMV(CAR) — 10hr training",
+                      "classes":  "10hr car training (90d valid) + LL (15 mins) \u0026 Permanent DL (50–55 days) incl. RTO fee.",
+                      "priceINR":  8500,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  true
+                  },
+                  {
+                      "id":  "tl-5",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "Complete 20hr + DL",
+                      "name":  "5. LMV(CAR) — 20hr training",
+                      "classes":  "20hr in-depth car training (90d valid) + end-to-end RTO license \u0026 fee package.",
+                      "priceINR":  13000,
+                      "customDiscountINR":  0,
+                      "hours":  20,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-6",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "Mastery 30hr + DL",
+                      "name":  "6. LMV (CAR) — 30hr training",
+                      "classes":  "30hr zero-to-pro car course (90d valid) + complete RTO license \u0026 fees included.",
+                      "priceINR":  17000,
+                      "customDiscountINR":  0,
+                      "hours":  30,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-7",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "★ Bestseller SUV + DL",
+                      "name":  "7. KIA Seltos — 10hr training",
+                      "classes":  "10hr Kia Seltos training (90d valid) + LL (15m) \u0026 Permanent DL (50–55d) incl. RTO fee.",
+                      "priceINR":  10000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  true
+                  },
+                  {
+                      "id":  "tl-8",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "Premium 20hr + DL",
+                      "name":  "8. KIA Seltos — 20hr training",
+                      "classes":  "20hr Kia Seltos training (90d valid) + full LLR \u0026 Permanent DL with RTO fees.",
+                      "priceINR":  16000,
+                      "customDiscountINR":  0,
+                      "hours":  20,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-9",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "Executive 30hr + DL",
+                      "name":  "9. KIA Seltos — 30hr training",
+                      "classes":  "30hr executive SUV mastery (90d valid) + full RTO license assistance \u0026 fees.",
+                      "priceINR":  21000,
+                      "customDiscountINR":  0,
+                      "hours":  30,
+                      "featured":  false
+                  },
+                  {
+                      "id":  "tl-10",
+                      "category":  "cat3",
+                      "catLabel":  "Training + License (RTO Fee Included)",
+                      "badge":  "SUV + Bike Combo",
+                      "name":  "10. KIA Seltos + MCB — 10hr training",
+                      "classes":  "10hr Kia Seltos + Geared Bike dual combo (90d valid) with full RTO licenses \u0026 fees.",
+                      "priceINR":  13000,
+                      "customDiscountINR":  0,
+                      "hours":  10,
+                      "featured":  false
+                  }
+              ],
+    "slotMatrix":  {
+                       "tr-roshan":  [
+                                         {
+                                             "slot":  "06:00 AM - 07:00 AM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "07:00 AM - 08:00 AM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "08:00 AM - 09:00 AM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "09:00 AM - 10:00 AM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "10:00 AM - 11:00 AM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "11:00 AM - 12:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "12:00 PM - 01:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "01:00 PM - 02:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "02:00 PM - 03:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "03:00 PM - 04:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "04:00 PM - 05:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "05:00 PM - 06:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "06:00 PM - 07:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         },
+                                         {
+                                             "slot":  "07:00 PM - 08:00 PM",
+                                             "ongoing":  "Not Ongoing",
+                                             "available":  "Available",
+                                             "availableFrom":  "2026-12-05",
+                                             "preBookFrom":  "2026-12-10",
+                                             "studentName":  "",
+                                             "startDate":  "",
+                                             "endDate":  ""
+                                         }
+                                     ],
+                       "tr-ajay":  [
+                                       {
+                                           "slot":  "06:00 AM - 07:00 AM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "07:00 AM - 08:00 AM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "08:00 AM - 09:00 AM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "09:00 AM - 10:00 AM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "10:00 AM - 11:00 AM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "11:00 AM - 12:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "12:00 PM - 01:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "01:00 PM - 02:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "02:00 PM - 03:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "03:00 PM - 04:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "04:00 PM - 05:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "05:00 PM - 06:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "06:00 PM - 07:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       },
+                                       {
+                                           "slot":  "07:00 PM - 08:00 PM",
+                                           "ongoing":  "Not Ongoing",
+                                           "available":  "Available",
+                                           "availableFrom":  "2026-12-05",
+                                           "preBookFrom":  "2026-12-10",
+                                           "studentName":  "",
+                                           "startDate":  "",
+                                           "endDate":  ""
+                                       }
+                                   ],
+                       "tr-tirupati":  [
+                                           {
+                                               "slot":  "06:00 AM - 07:00 AM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "07:00 AM - 08:00 AM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "08:00 AM - 09:00 AM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "09:00 AM - 10:00 AM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "10:00 AM - 11:00 AM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "11:00 AM - 12:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "12:00 PM - 01:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "01:00 PM - 02:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "02:00 PM - 03:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "03:00 PM - 04:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "04:00 PM - 05:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "05:00 PM - 06:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "06:00 PM - 07:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           },
+                                           {
+                                               "slot":  "07:00 PM - 08:00 PM",
+                                               "ongoing":  "Not Ongoing",
+                                               "available":  "Available",
+                                               "availableFrom":  "2026-12-05",
+                                               "preBookFrom":  "2026-12-10",
+                                               "studentName":  "",
+                                               "startDate":  "",
+                                               "endDate":  ""
+                                           }
+                                       ],
+                       "tr-rohit":  [
+                                        {
+                                            "slot":  "06:00 AM - 07:00 AM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "07:00 AM - 08:00 AM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "08:00 AM - 09:00 AM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "09:00 AM - 10:00 AM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "10:00 AM - 11:00 AM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "11:00 AM - 12:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "12:00 PM - 01:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "01:00 PM - 02:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "02:00 PM - 03:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "03:00 PM - 04:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "04:00 PM - 05:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "05:00 PM - 06:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "06:00 PM - 07:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        },
+                                        {
+                                            "slot":  "07:00 PM - 08:00 PM",
+                                            "ongoing":  "Not Ongoing",
+                                            "available":  "Available",
+                                            "availableFrom":  "2026-12-05",
+                                            "preBookFrom":  "2026-12-10",
+                                            "studentName":  "",
+                                            "startDate":  "",
+                                            "endDate":  ""
+                                        }
+                                    ]
+                   },
+    "websiteSettings":  {
+                            "heroTitle":  "Banjara Driving School.",
+                            "headerTagline":  "Recognized by Govt. of Karnataka",
+                            "heroDesc":  "Master Bengaluru roads with confidence at New Thippasandra Main Road \u0026 Cambridge Layout Halasuru. Choose from 24 modern training \u0026 RTO license packages on Kia Seltos, Hyundai i20, Tata Nexon \u0026 Honda Amaze with 100% Full Payment or Easy Installments.",
+                            "phone1":  "9731444604",
+                            "phone2":  "9731444704",
+                            "branch1Addr":  "No 701/1020, 1st Floor, 1st A Cross, New Thippasandra Main Road, Bengaluru, Karnataka 560075",
+                            "branch2Addr":  "50, Shirdi Sai Baba Mandir Rd, next to Sangeeta Mobile Store, Cambridge Layout Halasuru, Bengaluru, Karnataka 560008"
+                        },
+    "festivalOffer":  {
+                          "active":  false,
+                          "title":  "🎉 Special Festival Dhamaka Offer!",
+                          "subtitle":  "Limited-time festive discount on driving training \u0026 RTO license packages",
+                          "discountType":  "flat",
+                          "discountValue":  500,
+                          "scope":  "all"
+                      },
+    "paymentSettings":  {
+                            "merchantName":  "Banjara Driving School",
+                            "upiId":  "banjaradriving@okaxis",
+                            "methodsLabel":  "PhonePe • Google Pay (GPay) • Paytm • Cash at Office Branch",
+                            "qrImage":  ""
+                        },
+    "notifications":  [
+                          {
+                              "id":  1,
+                              "text":  "Welcome to Banjara Driving School! 3. LMV(CAR)+MCB — 10hr training is our Highly Recommended package.",
+                              "time":  "Just now"
+                          }
+                      ],
+    "nextDayLockedByAdmin":  false,
+    "updatedAt":  "2026-12-03T22:32:37.609Z"
+}
