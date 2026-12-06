@@ -6580,6 +6580,75 @@
             }
         });
     </script>
+    <!-- Admin Live Payment Screenshots & UTR Viewer -->
+    <div id="admin-payment-proofs-box" class="hidden fixed bottom-4 right-4 z-40">
+        <button type="button" onclick="openAdminProofsDrawer()" class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-2xl flex items-center gap-2 border-2 border-white">
+            🧾 Payment Screenshots (<span id="admin-proofs-count">0</span>)
+        </button>
+    </div>
+
+    <div id="admin-proofs-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">🧾 Submitted Payment Screenshots & UTR IDs</h3>
+                    <p class="text-xs text-slate-500">Permanently stored in Firebase Firestore • Click any screenshot to inspect full size</p>
+                </div>
+                <button type="button" onclick="document.getElementById('admin-proofs-drawer').classList.add('hidden')" class="text-2xl font-bold text-slate-400 hover:text-slate-700">&times;</button>
+            </div>
+            <div id="admin-proofs-list" class="p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+    </div>
+
+    <script>
+        function refreshAdminPaymentProofsBadge() {
+            const box = document.getElementById('admin-payment-proofs-box');
+            const cnt = document.getElementById('admin-proofs-count');
+            const proofs = (typeof state !== 'undefined' && Array.isArray(state.paymentProofs)) ? state.paymentProofs : [];
+            if (cnt) cnt.textContent = proofs.length;
+            if (box) {
+                if (typeof state !== 'undefined' && state.adminLoggedIn) box.classList.remove('hidden');
+                else box.classList.add('hidden');
+            }
+        }
+
+        function openAdminProofsDrawer() {
+            const list = document.getElementById('admin-proofs-list');
+            const proofs = (typeof state !== 'undefined' && Array.isArray(state.paymentProofs)) ? state.paymentProofs : [];
+            if (!list) return;
+            if (!proofs.length) {
+                list.innerHTML = '<p class="text-sm text-slate-500 col-span-2 text-center py-8">No payment screenshots uploaded yet.</p>';
+            } else {
+                list.innerHTML = proofs.map((p, idx) => `
+                    <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-sm text-slate-900 dark:text-white">${p.studentName || 'Applicant'}</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold">UTR: ${p.utr}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300">📞 ${p.phone || 'N/A'} • 🕒 ${p.submittedAt || ''}</p>
+                        <a href="${p.screenshot}" target="_blank" title="Click to open full-size screenshot">
+                            <img src="${p.screenshot}" alt="UTR ${p.utr}" class="w-full h-44 object-contain rounded-lg border border-slate-200 dark:border-slate-700 bg-white cursor-zoom-in">
+                        </a>
+                        <div class="flex justify-between items-center pt-1">
+                            <a href="tel:+91${String(p.phone || '').replace(/\D/g,'').slice(-10)}" class="text-xs font-bold text-amber-600 hover:underline">📞 Call Student</a>
+                            <button type="button" onclick="deletePaymentProof(${idx})" class="text-xs text-red-500 hover:underline">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('admin-proofs-drawer')?.classList.remove('hidden');
+        }
+
+        async function deletePaymentProof(idx) {
+            if (!confirm('Remove this verified payment proof record?')) return;
+            state.paymentProofs.splice(idx, 1);
+            if (typeof saveState === 'function') await saveState();
+            refreshAdminPaymentProofsBadge();
+            openAdminProofsDrawer();
+        }
+
+        setInterval(refreshAdminPaymentProofsBadge, 1500);
+    </script>
 </body>
 </html>
 
