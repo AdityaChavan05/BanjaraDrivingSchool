@@ -70,20 +70,23 @@ const otpLimiter = rateLimit({
   message: { error: 'Too many OTP requests. Please wait 2 minutes.' }
 });
 
-app.post('/api/otp/send', (req, res) => {
+app.post('/api/otp/send', async (req, res) => {
   const cleanPhone = String(req.body.phone || '').replace(/\D/g, '').slice(-10);
   const role = req.body.role || 'visitor';
   if (cleanPhone.length !== 10) return res.status(400).json({ error: 'Enter a valid 10-digit mobile number.' });
 
   if (role === 'admin') {
-    const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959,7619279929,9731444704').split(',').map(p => p.trim());
-    if (!allowedAdmins.includes(cleanPhone)) return res.status(403).json({ error: 'Not an authorized Admin mobile number.' });
+    const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959').split(',').map(p => p.trim());
+    if (!allowedAdmins.includes(cleanPhone)) {
+      return res.status(403).json({ error: 'Access Denied: Unauthorized mobile number.' });
+    }
+    // Never generate or return a public OTP for Admin — require private ADMIN_SECRET_PIN!
+    return res.json({ success: true, message: 'Authorized number verified. Enter your 6-digit Secret Admin PIN.' });
   }
 
   const code = String(Math.floor(100000 + Math.random() * 900000));
   global._otpStore = global._otpStore || {};
   global._otpStore[cleanPhone] = { code, expires: Date.now() + 5 * 60 * 1000 };
-
   return res.json({ success: true, devOtp: code, message: `OTP Generated: ${code}` });
 });
 
@@ -91,6 +94,16 @@ app.post('/api/otp/verify', (req, res) => {
   const cleanPhone = String(req.body.phone || '').replace(/\D/g, '').slice(-10);
   const code = String(req.body.code || '').trim();
   const role = req.body.role || 'visitor';
+
+  if (role === 'admin') {
+    const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959').split(',').map(p => p.trim());
+    const adminPin = String(process.env.ADMIN_SECRET_PIN || '852963').trim();
+    if (!allowedAdmins.includes(cleanPhone) || code !== adminPin) {
+      return res.status(403).json({ error: 'Invalid Admin mobile number or Secret PIN!' });
+    }
+    const token = jwt.sign({ role: 'admin', phone: cleanPhone }, JWT_SECRET, { expiresIn: '12h' });
+    return res.json({ success: true, token });
+  }
 
   global._otpStore = global._otpStore || {};
   const record = global._otpStore[cleanPhone];
