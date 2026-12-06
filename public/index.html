@@ -6416,6 +6416,170 @@
             return apiData;
         };
     </script>
+    <!-- Compulsory Payment Verification Modal (UTR + Screenshot + Immediate Office Call) -->
+    <div id="payment-verify-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-200 dark:border-slate-700 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Mandatory Verification</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Payment Proof & Office Confirmation</h3>
+                </div>
+                <button type="button" onclick="closePaymentVerifyModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+            </div>
+
+            <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl p-3 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                <p class="font-bold">⚠️ Compulsory Steps to Confirm Your Slot Booking:</p>
+                <p>1. Enter your 12-digit <strong>UTR / UPI Transaction ID</strong>.</p>
+                <p>2. Upload a clear <strong>Screenshot of Payment</strong>.</p>
+                <p>3. Call the <strong>Banjara Office Number</strong> immediately to confirm payment status & lock your training slot.</p>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        UPI UTR / Transaction ID <span class="text-red-600">* (Compulsory)</span>
+                    </label>
+                    <input type="text" id="pv-utr-input" maxlength="24" placeholder="Enter 12-digit UTR / Ref No. (e.g. 412895632145)"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono font-semibold focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Payment Screenshot <span class="text-red-600">* (Compulsory)</span>
+                    </label>
+                    <input type="file" id="pv-screenshot-input" accept="image/*" onchange="handlePaymentScreenshotSelect(event)"
+                        class="w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200 cursor-pointer">
+                    <div id="pv-screenshot-preview-wrap" class="hidden mt-2 relative">
+                        <img id="pv-screenshot-preview" src="" alt="Payment Screenshot Preview" class="max-h-36 w-full object-contain rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50">
+                        <span class="inline-block mt-1 text-[11px] font-semibold text-emerald-600">✅ Screenshot attached</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-1 space-y-2.5">
+                <button type="button" onclick="submitMandatoryPaymentProof()"
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition">
+                    ✅ Submit UTR & Screenshot
+                </button>
+
+                <a id="pv-call-office-btn" href="tel:+919731444704"
+                    class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition animate-pulse">
+                    📞 Immediate Call to Office (+91 97314 44704) to Confirm Slot
+                </a>
+                <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+                    Alternate Office Lines: <a href="tel:+919632712034" class="underline font-semibold">+91 96327 12034</a> | <a href="tel:+916364777959" class="underline font-semibold">+91 63647 77959</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window._pendingPaymentContext = null;
+        window._pvScreenshotDataUrl = '';
+
+        function openPaymentVerifyModal(context) {
+            window._pendingPaymentContext = context || { type: 'admission' };
+            window._pvScreenshotDataUrl = '';
+            const utrEl = document.getElementById('pv-utr-input');
+            const fileEl = document.getElementById('pv-screenshot-input');
+            const prevWrap = document.getElementById('pv-screenshot-preview-wrap');
+            if (utrEl) utrEl.value = '';
+            if (fileEl) fileEl.value = '';
+            if (prevWrap) prevWrap.classList.add('hidden');
+            document.getElementById('payment-verify-modal')?.classList.remove('hidden');
+        }
+
+        function closePaymentVerifyModal() {
+            document.getElementById('payment-verify-modal')?.classList.add('hidden');
+        }
+
+        function handlePaymentScreenshotSelect(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                // Compress image slightly so Firestore/JSON payload remains fast & clean
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 900;
+                    const scale = img.width > maxW ? (maxW / img.width) : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    window._pvScreenshotDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    const prevImg = document.getElementById('pv-screenshot-preview');
+                    if (prevImg) prevImg.src = window._pvScreenshotDataUrl;
+                    document.getElementById('pv-screenshot-preview-wrap')?.classList.remove('hidden');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function submitMandatoryPaymentProof() {
+            const utr = String(document.getElementById('pv-utr-input')?.value || '').trim();
+            if (utr.length < 6) {
+                showToast('⚠️ Compulsory: Enter a valid UPI UTR / Transaction ID.');
+                document.getElementById('pv-utr-input')?.focus();
+                return;
+            }
+            if (!window._pvScreenshotDataUrl) {
+                showToast('⚠️ Compulsory: Please upload your Payment Screenshot.');
+                return;
+            }
+
+            window._verifiedPaymentProof = {
+                utr: utr,
+                screenshot: window._pvScreenshotDataUrl,
+                submittedAt: new Date().toISOString()
+            };
+
+            // Save proof to backend / state so Admin sees UTR & Screenshot immediately
+            try {
+                if (typeof state !== 'undefined') {
+                    state.paymentProofs = state.paymentProofs || [];
+                    state.paymentProofs.unshift({
+                        utr: utr,
+                        screenshot: window._pvScreenshotDataUrl,
+                        studentName: window._pendingPaymentContext?.studentName || document.getElementById('adm-name')?.value || 'Applicant',
+                        phone: window._pendingPaymentContext?.phone || document.getElementById('adm-phone')?.value || '',
+                        amount: window._pendingPaymentContext?.amount || '',
+                        submittedAt: new Date().toLocaleString('en-IN')
+                    });
+                    if (typeof saveState === 'function') await saveState();
+                }
+            } catch (e) {}
+
+            showToast('✅ UTR & Screenshot Saved! Calling Office now to confirm slot...');
+
+            // Trigger immediate phone call to office number on mobile & show confirmation banner
+            setTimeout(() => {
+                window.location.href = 'tel:+919731444704';
+            }, 600);
+        }
+
+        // Intercept Admission & Fee Payment submissions if payment mode is UPI/Online and UTR + Screenshot are not yet attached
+        document.addEventListener('DOMContentLoaded', () => {
+            const admForm = document.getElementById('admission-form');
+            if (admForm) {
+                admForm.addEventListener('submit', function(e) {
+                    const payMode = (document.querySelector('input[name="adm-payment-mode"]:checked')?.value || document.getElementById('adm-payment-mode')?.value || 'UPI').toUpperCase();
+                    if (payMode !== 'CASH' && (!window._verifiedPaymentProof || !window._verifiedPaymentProof.utr || !window._verifiedPaymentProof.screenshot)) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        openPaymentVerifyModal({
+                            type: 'admission',
+                            studentName: document.getElementById('adm-name')?.value || 'New Student',
+                            phone: document.getElementById('adm-phone')?.value || ''
+                        });
+                        showToast('⚠️ Upload Payment Screenshot & UTR ID first, then call office to confirm slot!');
+                    }
+                }, true);
+            }
+        });
+    </script>
 </body>
 </html>
 
