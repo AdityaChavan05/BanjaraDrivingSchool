@@ -83,7 +83,6 @@ app.post('/api/otp/send', async (req, res) => {
     return res.json({ success: true, message: 'Authorized number verified. Enter your 6-digit Secret Admin PIN.' });
   }
 
-  // Load current state to verify registered Trainers & enrolled Students
   const currentState = (typeof readState === 'function') ? await readState() : {};
 
   if (role === 'trainer') {
