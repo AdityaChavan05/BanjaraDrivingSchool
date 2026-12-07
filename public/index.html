@@ -6649,6 +6649,221 @@
 
         setInterval(refreshAdminPaymentProofsBadge, 1500);
     </script>
+    <!-- Admin Pending Payment Approvals & Auto Student ID/Password/Bill Generator -->
+    <div id="admin-pending-payments-btn-wrap" class="hidden fixed bottom-16 right-4 z-40">
+        <button type="button" onclick="openPendingApprovalsModal()" class="px-4 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs shadow-2xl flex items-center gap-2 border-2 border-white">
+            ⏳ Pending Approvals (<span id="pending-approvals-count">0</span>)
+        </button>
+    </div>
+
+    <div id="admin-pending-approvals-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">⏳ Student "I Have Paid" Verification Queue</h3>
+                    <p class="text-xs text-slate-500">Verify UPI credit in your bank → Click Approve to auto-generate Student ID, Password & Official Bill</p>
+                </div>
+                <button type="button" onclick="document.getElementById('admin-pending-approvals-modal').classList.add('hidden')" class="text-2xl font-bold text-slate-400 hover:text-slate-700">&times;</button>
+            </div>
+            <div id="pending-approvals-list" class="p-4 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        // Update "Submit UTR & Screenshot" button label to "I Have Paid — Submit for Admin Approval"
+        document.addEventListener('DOMContentLoaded', () => {
+            const submitBtn = document.querySelector('#payment-verify-modal button[onclick="submitMandatoryPaymentProof()"]');
+            if (submitBtn) {
+                submitBtn.innerHTML = '✅ I Have Paid — Submit for Admin Approval';
+            }
+        });
+
+        // Override submitMandatoryPaymentProof to queue as PENDING APPROVAL (no instant slot/ID until Admin approves)
+        window.submitMandatoryPaymentProof = async function() {
+            const utr = String(document.getElementById('pv-utr-input')?.value || '').trim();
+            if (utr.length < 6) {
+                showToast('⚠️ Compulsory: Enter your 12-digit UPI UTR / Transaction ID.');
+                document.getElementById('pv-utr-input')?.focus();
+                return;
+            }
+            if (!window._pvScreenshotDataUrl) {
+                showToast('⚠️ Compulsory: Upload your Payment Screenshot first.');
+                return;
+            }
+
+            const studentName = (document.getElementById('adm-name')?.value || window._pendingPaymentContext?.studentName || 'Applicant').trim();
+            const phone = String(document.getElementById('adm-phone')?.value || window._pendingPaymentContext?.phone || '').replace(/\D/g, '').slice(-10);
+            const pkg = document.getElementById('adm-package')?.selectedOptions?.[0]?.text || window._pendingPaymentContext?.package || 'Driving Course Package';
+            const amount = document.getElementById('adm-amount')?.value || window._pendingPaymentContext?.amount || 'As per Package';
+
+            const pendingRecord = {
+                id: 'PEND-' + Date.now().toString().slice(-6),
+                studentName,
+                phone,
+                package: pkg,
+                amount,
+                utr,
+                screenshot: window._pvScreenshotDataUrl,
+                status: 'PENDING_ADMIN_APPROVAL',
+                submittedAt: new Date().toLocaleString('en-IN')
+            };
+
+            if (typeof state !== 'undefined') {
+                state.pendingAdmissions = state.pendingAdmissions || [];
+                state.pendingAdmissions.unshift(pendingRecord);
+                state.paymentProofs = state.paymentProofs || [];
+                state.paymentProofs.unshift(pendingRecord);
+                if (typeof saveState === 'function') await saveState();
+            }
+
+            closePaymentVerifyModal();
+            showToast('✅ "I Have Paid" Submitted! Waiting for Admin verification. Call office now to confirm.');
+
+            setTimeout(() => {
+                if (confirm('✅ Payment Proof Sent to Admin!\n\nYour Student ID, Password & Official Bill will be shared once Admin verifies your payment.\n\nPress OK to call Banjara Office (+91 97314 44704) now to confirm your slot.')) {
+                    window.location.href = 'tel:+919731444704';
+                }
+            }, 300);
+        };
+
+        function refreshPendingApprovalsBadge() {
+            const wrap = document.getElementById('admin-pending-payments-btn-wrap');
+            const cnt = document.getElementById('pending-approvals-count');
+            const list = (typeof state !== 'undefined' && Array.isArray(state.pendingAdmissions))
+                ? state.pendingAdmissions.filter(x => x.status === 'PENDING_ADMIN_APPROVAL')
+                : [];
+            if (cnt) cnt.textContent = list.length;
+            if (wrap) {
+                if (typeof state !== 'undefined' && state.adminLoggedIn) wrap.classList.remove('hidden');
+                else wrap.classList.add('hidden');
+            }
+        }
+
+        function openPendingApprovalsModal() {
+            const container = document.getElementById('pending-approvals-list');
+            const items = (typeof state !== 'undefined' && Array.isArray(state.pendingAdmissions)) ? state.pendingAdmissions : [];
+            if (!container) return;
+
+            if (!items.length) {
+                container.innerHTML = '<p class="text-sm text-slate-500 text-center py-8">No pending "I Have Paid" requests right now.</p>';
+            } else {
+                container.innerHTML = items.map((item, idx) => {
+                    const isApproved = item.status === 'APPROVED';
+                    const waText = encodeURIComponent(
+                        `🎉 *BANJARA DRIVING SCHOOL - ADMISSION & PAYMENT CONFIRMED*\n\n` +
+                        `Hello *${item.studentName}*,\n` +
+                        `Your payment (UTR: *${item.utr}*) has been verified!\n\n` +
+                        `🆔 *Student ID:* ${item.generatedStudentId || ''}\n` +
+                        `🔑 *Login Password:* ${item.generatedPassword || ''}\n` +
+                        `🧾 *Official Bill No:* #${item.generatedReceiptNo || ''}\n` +
+                        `🚘 *Course:* ${item.package}\n\n` +
+                        `Login anytime at: https://banjaradrivingschool.onrender.com`
+                    );
+                    return `
+                    <div class="rounded-2xl border ${isApproved ? 'border-emerald-300 bg-emerald-50/40' : 'border-amber-300 bg-amber-50/40'} dark:bg-slate-800/70 p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                        <div class="md:col-span-2 space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-extrabold text-base text-slate-900 dark:text-white">${item.studentName}</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${isApproved ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                                    ${isApproved ? '✅ APPROVED & BILL ISSUED' : '⏳ PENDING VERIFICATION'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">📞 <strong>${item.phone}</strong> • 🚘 ${item.package} • 🕒 ${item.submittedAt}</p>
+                            <p class="text-xs font-mono font-bold text-slate-800 dark:text-amber-300">UTR / Ref ID: ${item.utr} | Amount: ₹${item.amount}</p>
+
+                            ${isApproved ? `
+                                <div class="mt-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 text-xs space-y-1">
+                                    <p>🆔 <strong>Student ID:</strong> <span class="font-mono text-emerald-700 font-bold">${item.generatedStudentId}</span></p>
+                                    <p>🔑 <strong>Password:</strong> <span class="font-mono text-emerald-700 font-bold">${item.generatedPassword}</span></p>
+                                    <p>🧾 <strong>Official Bill Receipt:</strong> <span class="font-mono font-bold">#${item.generatedReceiptNo}</span></p>
+                                    <div class="pt-1.5 flex flex-wrap gap-2">
+                                        <a href="https://wa.me/91${item.phone}?text=${waText}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+                                            📲 Share ID, Password & Bill on WhatsApp
+                                        </a>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="pt-2 flex flex-wrap gap-2">
+                                    <button type="button" onclick="approvePendingPayment(${idx})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">
+                                        ✅ Verify Payment & Generate ID, Password & Bill
+                                    </button>
+                                    <button type="button" onclick="rejectPendingPayment(${idx})" class="px-3 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs">
+                                        ❌ Reject
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                        <div class="text-center">
+                            <a href="${item.screenshot}" target="_blank" title="Click to inspect full screenshot">
+                                <img src="${item.screenshot}" alt="Payment Screenshot" class="h-36 w-full object-contain rounded-xl border border-slate-300 bg-white cursor-zoom-in">
+                            </a>
+                            <span class="text-[11px] text-slate-500">Click screenshot to zoom</span>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            document.getElementById('admin-pending-approvals-modal')?.classList.remove('hidden');
+        }
+
+        async function approvePendingPayment(idx) {
+            const item = state.pendingAdmissions[idx];
+            if (!item) return;
+
+            const nextNum = (state.students?.length || 0) + 101;
+            const studentId = `BDS-2026-${nextNum}`;
+            const password = `BDS@${Math.floor(1000 + Math.random() * 9000)}`;
+            const receiptNo = 3800 + (state.receipts?.length || 0) + 1;
+
+            item.status = 'APPROVED';
+            item.generatedStudentId = studentId;
+            item.generatedPassword = password;
+            item.generatedReceiptNo = receiptNo;
+
+            // Create active Student record
+            state.students = state.students || [];
+            state.students.unshift({
+                id: studentId,
+                name: item.studentName,
+                phone: item.phone,
+                password: password,
+                package: item.package,
+                feePaid: Number(String(item.amount).replace(/\D/g, '')) || 0,
+                utr: item.utr,
+                receiptNo: receiptNo,
+                enrolledDate: new Date().toLocaleDateString('en-IN'),
+                attendance: []
+            });
+
+            // Create official Receipt record
+            state.receipts = state.receipts || [];
+            state.receipts.unshift({
+                receiptNo: receiptNo,
+                studentId: studentId,
+                studentName: item.studentName,
+                phone: item.phone,
+                package: item.package,
+                amount: item.amount,
+                utr: item.utr,
+                mode: 'UPI (Admin Verified)',
+                date: new Date().toLocaleDateString('en-IN')
+            });
+
+            if (typeof saveState === 'function') await saveState();
+            refreshPendingApprovalsBadge();
+            openPendingApprovalsModal();
+            showToast(`✅ Approved! Generated ID: ${studentId} | Pass: ${password} | Bill #${receiptNo}`);
+        }
+
+        async function rejectPendingPayment(idx) {
+            if (!confirm('Reject and remove this unverified payment entry?')) return;
+            state.pendingAdmissions.splice(idx, 1);
+            if (typeof saveState === 'function') await saveState();
+            refreshPendingApprovalsBadge();
+            openPendingApprovalsModal();
+        }
+
+        setInterval(refreshPendingApprovalsBadge, 1500);
+    </script>
 </body>
 </html>
 
