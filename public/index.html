@@ -6864,6 +6864,31 @@
 
         setInterval(refreshPendingApprovalsBadge, 1500);
     </script>
+    <script>
+        // Universal interceptor for Admission & Online Fee submissions -> Opens "I Have Paid" UTR + Screenshot modal
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('button, input[type="submit"]');
+            if (!btn) return;
+            const txt = (btn.innerText || btn.value || '').toLowerCase();
+            const isAdmissionSubmit =
+                btn.id === 'adm-submit-btn' ||
+                txt.includes('complete admission') ||
+                txt.includes('confirm admission') ||
+                txt.includes('submit admission') ||
+                txt.includes('book slot') ||
+                txt.includes('i have paid');
+
+            if (isAdmissionSubmit && !btn.dataset.bypassVerify) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                openPaymentVerifyModal({
+                    type: 'admission',
+                    studentName: document.getElementById('adm-name')?.value || document.querySelector('#view-admission input[type="text"]')?.value || 'New Student',
+                    phone: document.getElementById('adm-phone')?.value || document.querySelector('#view-admission input[type="tel"]')?.value || ''
+                });
+            }
+        }, true);
+    </script>
 </body>
 </html>
 
