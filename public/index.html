@@ -2879,7 +2879,7 @@
 
         // ==================== REUSABLE OFFICIAL BILL TEMPLATE ====================
         function generateOfficialBillMarkup(stu, logItem) {
-            const tr = state.trainers.find(t => t.id === stu.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === stu.trainerId) ;
             const isCambridge = (stu.branch || '').includes('Cambridge Layout Halasuru');
 
             const schoolHeadline = isCambridge ? 'HI BANJARA DRIVING SCHOOL' : 'BANJARA DRIVING SCHOOL';
@@ -3066,7 +3066,7 @@
         // ==================== TRAINER & ADMIN CLICKABLE PROFILE DETAILS POPUP ====================
         function openTrainerDetailsPopup(trId) {
             const idToShow = trId || state.activeTrainerId;
-            const tr = state.trainers.find(t => t.id === idToShow) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === idToShow) ;
             if (!tr) return;
             const assignedCount = state.students.filter(s => s.trainerId === tr.id).length;
             const todayPresent = state.students.filter(s => s.trainerId === tr.id && s.todayStatus === 'Present').length;
@@ -3741,7 +3741,7 @@
                     showToast('Admin OTP Verified!');
                 } else if (role === 'trainer') {
                     const cleanPhone = phone.replace(/\D/g, '').slice(-10);
-                    const tr = (state.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(cleanPhone)) || state.trainers[0];
+                    const tr = (state.trainers || []).find(t => String(t.phone || '').replace(/\D/g, '').endsWith(cleanPhone)) ;
                     state.activeTrainerId = tr.id;
                     state.trainerLoggedIn = true;
                     document.getElementById('header-role-label').textContent = `🚘 ${tr.name}`;
@@ -4336,7 +4336,7 @@
 
             const trainerId = document.getElementById('adm-trainer').value;
             const slot = document.getElementById('adm-slot').value;
-            const trainer = state.trainers.find(t => t.id === trainerId) || state.trainers[0];
+            const trainer = state.trainers.find(t => t.id === trainerId) ;
             const slotRow = (state.slotMatrix[trainerId] || []).find(r => r.slot === slot);
             const startDate = slotRow ? (slotRow.available === 'Available' ? slotRow.availableFrom : slotRow.preBookFrom) : TOMORROW_ISO;
 
@@ -4479,7 +4479,7 @@
             e.preventDefault();
             const stu = state.students.find(s => s.id === state.activeStudentId);
             if (!stu) return;
-            const tr = state.trainers.find(t => t.id === stu.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === stu.trainerId) ;
             const locText = document.getElementById('stu-portal-loc-input').value.trim();
             if (!locText) return;
             const pinFile = document.getElementById('stu-portal-loc-file')?.files[0];
@@ -4575,7 +4575,7 @@
             lockEl?.classList.add('hidden');
             authEl?.classList.remove('hidden');
 
-            const tr = state.trainers.find(t => t.id === stu.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === stu.trainerId) ;
 
             document.getElementById('stu-id-badge').textContent = stu.id;
             document.getElementById('stu-batch-badge').textContent = `${stu.planName} • Valid 90 Days`;
@@ -4800,7 +4800,7 @@
             const req = state.slotChangeRequests.find(r => r.id === reqId);
             if (!req) return;
             const stu = state.students.find(s => s.id === req.studentId);
-            const tr = state.trainers.find(t => t.id === req.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === req.trainerId) ;
 
             if (decision === 'yes') {
                 req.status = 'Confirmed (Yes)';
@@ -4830,7 +4830,7 @@
             if (!stu) return;
             const timing = document.getElementById('stu-cancel-notice-timing').value;
             const reason = document.getElementById('stu-cancel-reason').value;
-            const tr = state.trainers.find(t => t.id === stu.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === stu.trainerId) ;
 
             if (timing === 'late') {
                 if (stu.completed < stu.total) stu.completed += 1;
@@ -4902,7 +4902,7 @@
             }
             const stu = state.students.find(x => x.id === stuId);
             if (!stu) return;
-            const tr = state.trainers.find(t => t.id === stu.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === stu.trainerId) ;
 
             if (byRole === 'Admin' && stu.todayStatus === 'Present' && stu.completed > 0) {
                 stu.completed -= 1;
@@ -4952,7 +4952,7 @@
             trLockEl?.classList.add('hidden');
             trAuthEl?.classList.remove('hidden');
 
-            const tr = state.trainers.find(t => t.id === state.activeTrainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === state.activeTrainerId) ;
 
             const avatarBox = document.getElementById('tr-header-avatar-box');
             if (avatarBox) {
@@ -5141,7 +5141,7 @@
         function markStudentAttendance(stuId, status) {
             const s = state.students.find(x => x.id === stuId);
             if (!s) return;
-            const tr = state.trainers.find(t => t.id === s.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === s.trainerId) ;
             if (s.attendanceLocked && s.todayStatus !== 'Pending') {
                 showToast('Attendance is locked! Click "Request Attendance Edit (Select Students)" on top.');
                 return;
@@ -5165,7 +5165,7 @@
         }
 
         function openTrainerBatchEditModal() {
-            const tr = state.trainers.find(t => t.id === state.activeTrainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === state.activeTrainerId) ;
             const lockedStudents = state.students.filter(s => s.trainerId === tr.id && s.attendanceLocked && s.todayStatus !== 'Pending');
             const listEl = document.getElementById('trainer-batch-students-list');
             if (!listEl) return;
@@ -5204,7 +5204,7 @@
         }
 
         function submitTrainerBatchAttendanceEditRequest() {
-            const tr = state.trainers.find(t => t.id === state.activeTrainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === state.activeTrainerId) ;
             const selectedIds = Array.from(document.querySelectorAll('.batch-edit-stu-cb:checked')).map(cb => cb.value);
             if (!selectedIds.length) {
                 showToast('Please select at least one locked student to request an edit.');
@@ -5294,7 +5294,7 @@
         }
 
         function submitTrainerNextDayForApproval() {
-            const tr = state.trainers.find(t => t.id === state.activeTrainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === state.activeTrainerId) ;
             const count = state.students.filter(s => s.trainerId === tr.id && !s.nextDayRemoved && s.nextDayStatus === 'Scheduled').length;
             pushNotification(`📅 ${tr.name} submitted ${count} hours next-day class arrangement for Admin approval.`);
             showToast(`Submitted ${count} hours to Admin for approval!`);
@@ -5302,7 +5302,7 @@
 
         function submitPetrolRequest(e) {
             e.preventDefault();
-            const tr = state.trainers.find(t => t.id === state.activeTrainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === state.activeTrainerId) ;
             const pump = document.getElementById('petrol-pump').value;
             const fillTime = document.getElementById('petrol-time').value;
             state.petrolRequests.unshift({
@@ -5621,7 +5621,7 @@
                 if (state.slotChangeRequests.length) {
                     stuReqBox.classList.remove('hidden');
                     stuReqBox.innerHTML = `<div class="text-xs font-extrabold text-brand-700 dark:text-brand-300">📅 Student Next-Class Requests (Respond Within 15 Mins):</div>` + state.slotChangeRequests.map(r => {
-                        const tr = state.trainers.find(t => t.id === r.trainerId) || state.trainers[0];
+                        const tr = state.trainers.find(t => t.id === r.trainerId) ;
                         return `
                         <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-brand-500/30 text-xs">
                             <div>
@@ -5683,7 +5683,7 @@
             if (stuTbody) {
                 const list = state.adminTrainerFilter === 'all' ? state.students : state.students.filter(s => s.trainerId === state.adminTrainerFilter);
                 stuTbody.innerHTML = list.map(s => {
-                    const tr = state.trainers.find(t => t.id === s.trainerId) || state.trainers[0];
+                    const tr = state.trainers.find(t => t.id === s.trainerId) ;
                     const due = s.dueAmount ?? 0;
                     const startText = formatDateWithDay(s.startDate || s.nextDayDate || TOMORROW_ISO);
                     return `
@@ -5818,7 +5818,7 @@
             if (dlDocsGrid) {
                 const relevantStudents = state.students.filter(s => (s.dlDocFiles && s.dlDocFiles.length) || (s.pickupLocation && s.pickupLocation !== 'Near Office'));
                 dlDocsGrid.innerHTML = (relevantStudents.length ? relevantStudents : state.students.slice(0, 6)).map(s => {
-                    const tr = state.trainers.find(t => t.id === s.trainerId) || state.trainers[0];
+                    const tr = state.trainers.find(t => t.id === s.trainerId) ;
                     const files = s.dlDocFiles || [];
                     return `
                         <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
@@ -5950,7 +5950,7 @@
                     `;
                 }
                 dueTbody.innerHTML = installmentStudents.map(s => {
-                    const tr = state.trainers.find(t => t.id === s.trainerId) || state.trainers[0];
+                    const tr = state.trainers.find(t => t.id === s.trainerId) ;
                     const due = s.dueAmount ?? 0;
                     const fullAmt = s.totalFee ?? ((s.paidAmount || 0) + due);
                     const planType = s.paymentPlanType || (due > 0 ? 'Installment Plan' : '100% Full Payment');
@@ -6074,7 +6074,7 @@
             if (!tbody) return;
             const list = filterVal === 'all' ? state.students : state.students.filter(s => s.trainerId === filterVal);
             tbody.innerHTML = list.filter(s => !s.nextDayRemoved).map(s => {
-                const tr = state.trainers.find(t => t.id === s.trainerId) || state.trainers[0];
+                const tr = state.trainers.find(t => t.id === s.trainerId) ;
                 return `
                     <tr>
                         <td class="py-2 px-2.5 font-bold">${s.name} <span class="text-[10px] font-mono text-slate-400">(${s.id})</span></td>
@@ -6116,7 +6116,7 @@
         }
 
         function renderAdminSlotAvailabilitySheet() {
-            const trId = document.getElementById('adm-slot-trainer-select')?.value || state.trainers[0].id;
+            const trId = document.getElementById('adm-slot-trainer-select')?.value .id;
             const tbody = document.getElementById('adm-slot-matrix-tbody');
             if (!tbody) return;
             const rows = state.slotMatrix[trId] || [];
@@ -6178,7 +6178,7 @@
         function openStudentHistoryModal(stuId) {
             const s = state.students.find(x => x.id === stuId);
             if (!s) return;
-            const tr = state.trainers.find(t => t.id === s.trainerId) || state.trainers[0];
+            const tr = state.trainers.find(t => t.id === s.trainerId) ;
             document.getElementById('history-modal-body').innerHTML = `
                 <div class="space-y-4">
                     <div>

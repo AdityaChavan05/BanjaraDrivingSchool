@@ -76,12 +76,30 @@ app.post('/api/otp/send', async (req, res) => {
   if (cleanPhone.length !== 10) return res.status(400).json({ error: 'Enter a valid 10-digit mobile number.' });
 
   if (role === 'admin') {
-    const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959').split(',').map(p => p.trim());
+    const allowedAdmins = (process.env.ADMIN_PHONES || '').split(',').map(p => p.trim()).filter(Boolean);
     if (!allowedAdmins.includes(cleanPhone)) {
       return res.status(403).json({ error: 'Access Denied: Unauthorized mobile number.' });
     }
-    // Never generate or return a public OTP for Admin — require private ADMIN_SECRET_PIN!
     return res.json({ success: true, message: 'Authorized number verified. Enter your 6-digit Secret Admin PIN.' });
+  }
+
+  // Load current state to verify registered Trainers & enrolled Students
+  const currentState = (typeof readState === 'function') ? await readState() : {};
+
+  if (role === 'trainer') {
+    const trainers = Array.isArray(currentState.trainers) ? currentState.trainers : [];
+    const matchedTrainer = trainers.find(t => String(t.phone || '').replace(/\D/g, '').slice(-10) === cleanPhone);
+    if (!matchedTrainer) {
+      return res.status(403).json({ error: 'Access Denied: Mobile number is not registered as a Trainer.' });
+    }
+  }
+
+  if (role === 'student') {
+    const students = Array.isArray(currentState.students) ? currentState.students : [];
+    const matchedStudent = students.find(s => String(s.phone || '').replace(/\D/g, '').slice(-10) === cleanPhone);
+    if (!matchedStudent) {
+      return res.status(403).json({ error: 'Access Denied: No enrolled Student found with this mobile number.' });
+    }
   }
 
   const code = String(Math.floor(100000 + Math.random() * 900000));
