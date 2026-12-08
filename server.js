@@ -97,7 +97,7 @@ app.post('/api/otp/send', async (req, res) => {
     const students = Array.isArray(currentState.students) ? currentState.students : [];
     const matchedStudent = students.find(s => String(s.phone || '').replace(/\D/g, '').slice(-10) === cleanPhone);
     if (!matchedStudent) {
-      return res.status(403).json({ error: 'Access Denied: No enrolled Student found with this mobile number.' });
+      return res.status(403).json({ error: 'Access Denied: Not Registered.' });
     }
   }
 

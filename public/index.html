@@ -934,8 +934,8 @@
                 <div class="text-4xl">🎓</div>
                 <div>
                     <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-brand-700 dark:text-brand-300 text-[10px] font-extrabold uppercase">Student OTP Verification</span>
-                    <h2 class="font-display font-extrabold text-2xl mt-1">Student Mobile OTP Login</h2>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Enter your registered mobile number to receive a 6-digit OTP and open your schedule &amp; bills.</p>
+                    <h2 class="font-display font-extrabold text-2xl mt-1">Student Login</h2>
+                    
                 </div>
                 <div class="space-y-3 text-left text-xs">
                     <div class="flex gap-2">
@@ -1219,8 +1219,8 @@
                 <div class="text-4xl">🚘</div>
                 <div>
                     <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-brand-700 dark:text-brand-300 text-[10px] font-extrabold uppercase">Instructor OTP Access</span>
-                    <h2 class="font-display font-extrabold text-2xl mt-1">Trainer Mobile OTP Login</h2>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Enter your registered Trainer mobile number to receive a 6-digit OTP.</p>
+                    <h2 class="font-display font-extrabold text-2xl mt-1">Trainer Login</h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Enter your Mobile Number number to receive a 6-digit OTP.</p>
                 </div>
                 <div class="space-y-3 text-left text-xs">
                     <div class="flex gap-2">
@@ -1986,7 +1986,7 @@
 
             <!-- UNIFIED REAL-TIME BACKEND OTP LOGIN FOR ALL ROLES -->
             <div class="space-y-3 text-xs">
-                <p id="unified-otp-role-desc" class="text-slate-500">Enter your registered mobile number to receive a 6-digit OTP from the server.</p>
+                
                 <div class="flex gap-2">
                     <input type="tel" id="modal-unified-otp-phone" placeholder="10-digit Mobile Number" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700">
                     <button type="button" onclick="requestBackendOtp(currentLoginTab, 'modal-unified-otp-phone', 'modal-unified-otp-row', 'modal-unified-otp-hint', 'modal-unified-otp-code')" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white font-bold">Send OTP</button>
@@ -3672,7 +3672,7 @@
                     descEl.textContent = 'Authorized Director access only. Enter registered mobile number & Secret Admin PIN.';
                     if (phoneEl && !phoneEl.value) phoneEl.value = '';
                 } else if (tab === 'trainer') {
-                    descEl.textContent = 'Enter registered Trainer mobile number to receive a 6-digit OTP.';
+                    descEl.textContent = 'Enter Mobile Number number to receive a 6-digit OTP.';
                     if (phoneEl) phoneEl.value = '';
                 } else if (tab === 'student') {
                     descEl.textContent = 'Enter enrolled Student mobile number to receive a 6-digit OTP.';
@@ -3750,7 +3750,7 @@
                 } else if (role === 'student') {
                     const cleanPhone = phone.replace(/\D/g, '').slice(-10);
                     const stu = (state.students || []).find(s => String(s.phone || '').replace(/\D/g, '').endsWith(cleanPhone));
-                    if (!stu) { showToast('No enrolled student found with this mobile number.'); return; }
+                    if (!stu) { showToast('Not Registered.'); return; }
                     state.activeStudentId = stu.id;
                     state.studentLoggedIn = true;
                     document.getElementById('header-role-label').textContent = `🎓 ${stu.id}`;
@@ -6941,6 +6941,32 @@
                 removeOnlyRoshanPhoto();
                 setTimeout(removeOnlyRoshanPhoto, 1000);
                 setTimeout(removeOnlyRoshanPhoto, 2500);
+            });
+        })();
+    </script>
+    <script>
+        (function() {
+            function wireAlreadyRegisteredCheck() {
+                // Check student login & admission phone inputs for previously registered student numbers
+                const phoneInputs = document.querySelectorAll('#stu-login-phone, #adm-phone, #login-phone-input');
+                phoneInputs.forEach(inp => {
+                    if (inp.dataset.regCheckWired) return;
+                    inp.dataset.regCheckWired = '1';
+                    inp.addEventListener('blur', () => {
+                        const clean = String(inp.value || '').replace(/\D/g, '').slice(-10);
+                        if (clean.length === 10 && typeof state !== 'undefined' && Array.isArray(state.students)) {
+                            const exists = state.students.some(s => String(s.phone || '').replace(/\D/g, '').endsWith(clean));
+                            if (exists && typeof showToast === 'function') {
+                                showToast('Already Registered.');
+                            }
+                        }
+                    });
+                });
+            }
+            window.addEventListener('DOMContentLoaded', wireAlreadyRegisteredCheck);
+            window.addEventListener('load', () => {
+                wireAlreadyRegisteredCheck();
+                setTimeout(wireAlreadyRegisteredCheck, 800);
             });
         })();
     </script>
