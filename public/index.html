@@ -6889,6 +6889,20 @@
             }
         }, true);
     </script>
+    <script>
+        (function() {
+            const cleanRoshan = () => {
+                if (typeof state !== 'undefined' && Array.isArray(state.trainers)) {
+                    const before = state.trainers.length;
+                    state.trainers = state.trainers.filter(t => !/roshan\s*chavan/i.test(String(t.name || '')));
+                    if (state.trainers.length !== before && typeof saveState === 'function') {
+                        saveState();
+                    }
+                }
+            };
+            window.addEventListener('load', () => setTimeout(cleanRoshan, 800));
+        })();
+    </script>
 </body>
 </html>
 
