@@ -24,7 +24,7 @@ const DB_FILE = path.join(__dirname, 'database.json');
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json({ limit: '25mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(require('fs').existsSync(path.join(__dirname, 'dist', 'index.html')) ? path.join(__dirname, 'dist') : path.join(__dirname, 'public')));
 
 const JWT_SECRET = process.env.JWT_SECRET || 'banjara_prod_secret_key_2026';
 const ADMIN_PHONES = (process.env.ADMIN_PHONES || '9632712034,6364777959').split(',').map(p => p.trim());
@@ -193,7 +193,7 @@ app.post('/api/auth/firebase-sms', async (req, res) => {
 });
 
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(require('fs').existsSync(path.join(__dirname, 'dist', 'index.html')) ? path.join(__dirname, 'dist', 'index.html') : path.join(__dirname, 'public', 'index.html'));
 });
 
 const PORT = process.env.PORT || 5000;
