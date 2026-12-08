@@ -38,8 +38,8 @@ function readDb() {
       trainers: [
         { id: 'tr-roshan', loginId: 'TR-101', name: 'Roshan Chavan', car: 'Kia Seltos (Petrol - Manual)', branch: 'Banjara Driving School — New Thippasandra Main Road', phone: '9731444604', photo: '/uploads/trainers/roshan-chavan.jpg' },
         { id: 'tr-ajay', loginId: 'TR-102', name: 'Ajay Rathod', car: 'Hyundai i20 (Petrol - Manual)', branch: 'Banjara Driving School — New Thippasandra Main Road', phone: '9731444604', photo: '' },
-        { id: 'tr-tirupati', loginId: 'TR-103', name: 'Tirupati Jadhav', car: 'Tata Nexon (Petrol - Manual)', branch: 'Hi Banjara Driving School — Cambridge Layout Halasuru', phone: '9731444704,8984147557', photo: '' },
-        { id: 'tr-rohit', loginId: 'TR-104', name: 'Rohit Rathod', car: 'Honda Amaze (Diesel - Manual)', branch: 'Hi Banjara Driving School — Cambridge Layout Halasuru', phone: '9731444704,8984147557', photo: '' }
+        { id: 'tr-tirupati', loginId: 'TR-103', name: 'Tirupati Jadhav', car: 'Tata Nexon (Petrol - Manual)', branch: 'Hi Banjara Driving School — Cambridge Layout Halasuru', phone: '9731444704', photo: '' },
+        { id: 'tr-rohit', loginId: 'TR-104', name: 'Rohit Rathod', car: 'Honda Amaze (Diesel - Manual)', branch: 'Hi Banjara Driving School — Cambridge Layout Halasuru', phone: '9731444704', photo: '' }
       ],
       petrolRequests: [],
       slotChangeRequests: [],
@@ -179,7 +179,7 @@ app.post('/api/auth/firebase-sms', async (req, res) => {
     const verifiedPhone = String(decoded.phone_number || phone || '').replace(/\D/g, '').slice(-10);
 
     if (role === 'admin') {
-      const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959,7619279929,9731444704,8984147557').split(',').map(p => p.trim());
+      const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959,7619279929,9731444704').split(',').map(p => p.trim());
       if (!allowedAdmins.includes(verifiedPhone)) {
         return res.status(403).json({ error: 'Mobile number not authorized for Admin.' });
       }
