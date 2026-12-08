@@ -1423,8 +1423,8 @@
                 <div class="text-4xl">🛡️</div>
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Director &amp; Office Control</span>
-                    <h2 class="font-display font-extrabold text-2xl mt-1">Admin Login</h2>
-                    <p class="text-xs text-slate-500 mt-1">Enter authorized Admin mobile number to access Director & Office Control.</p>
+                    <h2 class="font-display font-extrabold text-2xl mt-1">Admin Mobile OTP Login</h2>
+                    <p class="text-xs text-slate-500 mt-1">Authorized Director access only. Enter your registered mobile number & Secret Admin PIN.</p>
                 </div>
                 <div class="space-y-3 text-left text-xs">
                     <div class="flex gap-2">
@@ -6941,32 +6941,6 @@
                 removeOnlyRoshanPhoto();
                 setTimeout(removeOnlyRoshanPhoto, 1000);
                 setTimeout(removeOnlyRoshanPhoto, 2500);
-            });
-        })();
-    </script>
-    <script>
-        (function() {
-            function simplifyToAdminOnly() {
-                // Hide Student tab, Trainer tab, and top-right "Login via OTP" button
-                document.querySelectorAll('button, a').forEach(el => {
-                    const txt = (el.textContent || '').trim();
-                    const onclick = el.getAttribute('onclick') || '';
-                    if (
-                        onclick.includes("navigateTo('student')") ||
-                        onclick.includes("navigateTo('trainer')") ||
-                        onclick.includes('openLoginModal') ||
-                        txt === 'Student' ||
-                        txt === 'Trainer' ||
-                        txt.includes('Login via OTP')
-                    ) {
-                        el.style.display = 'none';
-                    }
-                });
-            }
-            window.addEventListener('DOMContentLoaded', simplifyToAdminOnly);
-            window.addEventListener('load', () => {
-                simplifyToAdminOnly();
-                setTimeout(simplifyToAdminOnly, 500);
             });
         })();
     </script>
