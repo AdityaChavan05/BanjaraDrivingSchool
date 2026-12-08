@@ -36,7 +36,6 @@ function readDb() {
       nextBillNumber: 3800,
       students: [],
       trainers: [
-        { id: 'tr-roshan', loginId: 'TR-101', name: 'Roshan Chavan', car: 'Kia Seltos (Petrol - Manual)', branch: 'Banjara Driving School — New Thippasandra Main Road', phone: '9731444604', photo: '/uploads/trainers/roshan-chavan.jpg' },
         { id: 'tr-ajay', loginId: 'TR-102', name: 'Ajay Rathod', car: 'Hyundai i20 (Petrol - Manual)', branch: 'Banjara Driving School — New Thippasandra Main Road', phone: '9731444604', photo: '' },
         { id: 'tr-tirupati', loginId: 'TR-103', name: 'Tirupati Jadhav', car: 'Tata Nexon (Petrol - Manual)', branch: 'Hi Banjara Driving School — Cambridge Layout Halasuru', phone: '9731444704', photo: '' },
         { id: 'tr-rohit', loginId: 'TR-104', name: 'Rohit Rathod', car: 'Honda Amaze (Diesel - Manual)', branch: 'Hi Banjara Driving School — Cambridge Layout Halasuru', phone: '9731444704', photo: '' }
