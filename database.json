@@ -5,6 +5,21 @@
                  ],
     "trainers":  [
                      {
+                         "id":  "tr-roshan",
+                         "loginId":  "TR-101",
+                         "loginPass":  "Roshan@101",
+                         "name":  "Roshan Chavan",
+                         "car":  "Kia Seltos (Petrol - Manual)",
+                         "branch":  "Banjara Driving School — New Thippasandra Main Road",
+                         "education":  "B.Com \u0026 Certified LMV Driving Instructor",
+                         "languages":  "Kannada, Hindi, English, Banjara",
+                         "place":  "Kalaburagi / Bengaluru",
+                         "phone":  "9731444604",
+                         "experience":  "8 Years",
+                         "photo":  "/uploads/trainers/roshan-chavan.jpg",
+                         "carPhoto":  ""
+                     },
+                     {
                          "id":  "tr-ajay",
                          "loginId":  "TR-102",
                          "loginPass":  "Ajay@102",
@@ -60,6 +75,14 @@
 
                                ],
     "reviews":  [
+                    {
+                        "id":  "rev-1",
+                        "author":  "Pranav Rao (Student — Banjara Driving School)",
+                        "rating":  5,
+                        "text":  "Completed my LMV(CAR)+MCB — 10hr training + License package at New Thippasandra Main Road with Roshan Chavan. Got my LL in 15 mins same day and DL in 52 days!",
+                        "date":  "2026-12-04",
+                        "photo":  ""
+                    },
                     {
                         "id":  "rev-2",
                         "author":  "Sneha Kulkarni (Student — Hi Banjara Driving School)",

@@ -2384,6 +2384,21 @@
 
             trainers: [
                 {
+                    id: 'tr-roshan',
+                    loginId: 'TR-101',
+                    loginPass: 'Roshan@101',
+                    name: 'Roshan Chavan',
+                    car: 'Kia Seltos (Petrol - Manual)',
+                    branch: 'Banjara Driving School — New Thippasandra Main Road',
+                    education: 'B.Com & Certified LMV Driving Instructor',
+                    languages: 'Kannada, Hindi, English, Banjara',
+                    place: 'Kalaburagi / Bengaluru',
+                    phone: '9731444604',
+                    experience: '8 Years',
+                    photo: "",
+                    carPhoto: ''
+                },
+                {
                     id: 'tr-ajay',
                     loginId: 'TR-102',
                     loginPass: 'Ajay@102',
@@ -2461,13 +2476,26 @@
 
             galleryItems: [],
             reviews: [
+                { id: 'rev-1', author: 'Pranav Rao (Student — Banjara Driving School)', rating: 5, text: 'Completed my LMV(CAR)+MCB — 10hr training + License package at New Thippasandra Main Road with Roshan Chavan. Got my LL in 15 mins same day and DL in 52 days!', date: TODAY_ISO, photo: '' },
                 { id: 'rev-2', author: 'Sneha Kulkarni (Student — Hi Banjara Driving School)', rating: 5, text: 'Learned driving at Hi Banjara Driving School Cambridge Layout Halasuru with Tirupati Jadhav. Very patient teaching on Tata Nexon and smooth RTO test process!', date: TODAY_ISO, photo: '' }
             ],
 
             students: [],
             slotMatrix: {},
             petrolRequests: [
-                ],
+                {
+                    id: 'PET-101',
+                    date: TODAY_ISO,
+                    fillTime: '11:30 AM',
+                    trainerId: 'tr-roshan',
+                    trainerName: 'Roshan Chavan',
+                    car: 'Kia Seltos (Petrol - Manual)',
+                    pump: '3. New Thippasandra Main Road (HP)',
+                    amount: 1000,
+                    status: 'Approved',
+                    billPhoto: '/uploads/trainers/roshan-chavan.jpg'
+                }
+            ],
             slotChangeRequests: [],
             attendanceEditRequests: [],
             notifications: [
@@ -6877,29 +6905,42 @@
     </script>
     <script>
         (function() {
-            function purgeRoshanEverywhere() {
-                // 1. Remove from state.trainers & Firestore
+            function removeOnlyRoshanPhoto() {
+                // 1. Clear photo URL in state.trainers & Firestore while keeping Roshan Chavan's profile
                 if (typeof state !== 'undefined' && Array.isArray(state.trainers)) {
-                    const before = state.trainers.length;
-                    state.trainers = state.trainers.filter(t => !/roshan\s*chavan/i.test(String(t.name || '')));
-                    if (state.trainers.length !== before) {
+                    let changed = false;
+                    state.trainers.forEach(t => {
+                        if (/roshan\s*chavan/i.test(String(t.name || '')) && (t.photo || t.avatar || t.image || t.img)) {
+                            t.photo = '';
+                            t.avatar = '';
+                            t.image = '';
+                            t.img = '';
+                            changed = true;
+                        }
+                    });
+                    if (changed) {
                         if (typeof renderAll === 'function') renderAll();
                         if (typeof saveState === 'function') saveState();
                     }
                 }
-                // 2. Remove any hardcoded Fleet / Instructor card mentioning Roshan Chavan
+                // 2. Replace any <img> inside Roshan Chavan's Fleet/Trainer card with clean "RC" initials badge
                 document.querySelectorAll('div, li, article').forEach(el => {
-                    if (el.children.length <= 4 && /Roshan\s*Chavan/i.test(el.textContent) && el.textContent.length < 250) {
+                    if (el.children.length <= 5 && /Roshan\s*Chavan/i.test(el.textContent) && el.textContent.length < 300) {
                         const card = el.closest('.rounded-2xl, .rounded-3xl, .glass-card') || el;
-                        if (card && card.textContent.length < 400) card.remove();
+                        card.querySelectorAll('img').forEach(img => {
+                            const badge = document.createElement('div');
+                            badge.className = 'w-10 h-10 rounded-full bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow';
+                            badge.textContent = 'RC';
+                            img.replaceWith(badge);
+                        });
                     }
                 });
             }
-            window.addEventListener('DOMContentLoaded', purgeRoshanEverywhere);
+            window.addEventListener('DOMContentLoaded', removeOnlyRoshanPhoto);
             window.addEventListener('load', () => {
-                purgeRoshanEverywhere();
-                setTimeout(purgeRoshanEverywhere, 1000);
-                setTimeout(purgeRoshanEverywhere, 2500);
+                removeOnlyRoshanPhoto();
+                setTimeout(removeOnlyRoshanPhoto, 1000);
+                setTimeout(removeOnlyRoshanPhoto, 2500);
             });
         })();
     </script>
