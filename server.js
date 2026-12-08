@@ -78,7 +78,7 @@ app.post('/api/otp/send', async (req, res) => {
   if (role === 'admin') {
     const allowedAdmins = (process.env.ADMIN_PHONES || '').split(',').map(p => p.trim()).filter(Boolean);
     if (!allowedAdmins.includes(cleanPhone)) {
-      return res.status(403).json({ error: 'Access Denied: Unauthorized mobile number.' });
+      return res.status(403).json({ error: 'Access Denied.' });
     }
     return res.json({ success: true, message: 'Authorized number verified. Enter your 6-digit Secret Admin PIN.' });
   }
@@ -181,7 +181,7 @@ app.post('/api/auth/firebase-sms', async (req, res) => {
     if (role === 'admin') {
       const allowedAdmins = (process.env.ADMIN_PHONES || '9632712034,6364777959,7619279929,9731444704').split(',').map(p => p.trim());
       if (!allowedAdmins.includes(verifiedPhone)) {
-        return res.status(403).json({ error: 'Mobile number not authorized for Admin.' });
+        return res.status(403).json({ error: 'Access Denied.' });
       }
     }
 

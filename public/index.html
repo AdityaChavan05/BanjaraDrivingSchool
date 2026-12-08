@@ -1423,12 +1423,12 @@
                 <div class="text-4xl">🛡️</div>
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Director &amp; Office Control</span>
-                    <h2 class="font-display font-extrabold text-2xl mt-1">Admin Mobile OTP Login</h2>
-                    <p class="text-xs text-slate-500 mt-1">Authorized Director access only. Enter your registered mobile number & Secret Admin PIN.</p>
+                    <h2 class="font-display font-extrabold text-2xl mt-1">Admin Login</h2>
+                    
                 </div>
                 <div class="space-y-3 text-left text-xs">
                     <div class="flex gap-2">
-                        <input type="tel" id="inline-adm-otp-phone" value="" placeholder="Authorized Admin Mobile" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                        <input type="tel" id="inline-adm-otp-phone" value="" placeholder="Mobile Number" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                         <button type="button" onclick="requestBackendOtp('admin', 'inline-adm-otp-phone', 'inline-adm-otp-row', 'inline-adm-otp-hint', 'inline-adm-otp-code')" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white font-bold">Send OTP</button>
                     </div>
                     <div id="inline-adm-otp-row" class="hidden space-y-2">
