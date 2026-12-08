@@ -197,6 +197,72 @@ app.get('*', (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
+// === PERMANENT FIRESTORE STATE SYNC ===
+const fsDb = require('fs');
+const pathDb = require('path');
+const DB_FILE = pathDb.join(__dirname, 'database.json');
+
+async function loadPermanentDB() {
+  try {
+    if (typeof admin !== 'undefined' && admin.apps && admin.apps.length) {
+      const snap = await admin.firestore().collection('banjara_portal').doc('main_state').get();
+      if (snap.exists && snap.data() && snap.data().payload) {
+        const parsed = JSON.parse(snap.data().payload);
+        fsDb.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2), 'utf8');
+        console.log('[DB] Loaded permanent state from Firebase Firestore');
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.error('[DB] Firestore load error:', e.message);
+  }
+  try {
+    return JSON.parse(fsDb.readFileSync(DB_FILE, 'utf8'));
+  } catch (e) {
+    return {};
+  }
+}
+
+async function savePermanentDB(dataObj) {
+  try {
+    fsDb.writeFileSync(DB_FILE, JSON.stringify(dataObj, null, 2), 'utf8');
+  } catch (e) {}
+  try {
+    if (typeof admin !== 'undefined' && admin.apps && admin.apps.length) {
+      await admin.firestore().collection('banjara_portal').doc('main_state').set({
+        payload: JSON.stringify(dataObj),
+        updatedAt: new Date().toISOString()
+      });
+      console.log('[DB] Saved permanent state to Firebase Firestore');
+    } else {
+      console.warn('[DB] WARNING: FIREBASE_PROJECT_ID not set — saved only to temporary Render disk!');
+    }
+  } catch (e) {
+    console.error('[DB] Firestore save error:', e.message);
+  }
+}
+
+app.get('/api/sync-state', async (req, res) => {
+  const data = await loadPermanentDB();
+  res.json({ success: true, state: data });
+});
+
+app.post('/api/sync-state', async (req, res) => {
+  try {
+    const incoming = req.body && req.body.state ? req.body.state : req.body;
+    if (!incoming || typeof incoming !== 'object') {
+      return res.status(400).json({ error: 'Invalid state payload' });
+    }
+    const existing = await loadPermanentDB();
+    const merged = { ...existing, ...incoming };
+    await savePermanentDB(merged);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+// === END PERMANENT FIRESTORE STATE SYNC ===
+
 app.listen(PORT, () => {
   console.log(`Banjara Driving School Server running at http://localhost:${PORT}`);
 });

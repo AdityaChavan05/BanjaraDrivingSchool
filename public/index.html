@@ -6970,6 +6970,64 @@
             });
         })();
     </script>
+    <script>
+        (function() {
+            const SYNC_KEYS = ['students', 'trainers', 'packages', 'pendingAdmissions', 'reviews', 'gallery', 'branches', 'receiptCounter', 'notifications'];
+
+            async function pullPermanentState() {
+                try {
+                    const res = await fetch('/api/sync-state?_=' + Date.now());
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data && data.state && typeof state !== 'undefined') {
+                        let updated = false;
+                        SYNC_KEYS.forEach(k => {
+                            if (data.state[k] !== undefined) {
+                                state[k] = data.state[k];
+                                updated = true;
+                            }
+                        });
+                        if (updated) {
+                            try { localStorage.setItem('bds_portal_state_v1', JSON.stringify(state)); } catch(e) {}
+                            if (typeof renderAll === 'function') renderAll();
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Sync pull failed:', e);
+                }
+            }
+
+            async function pushPermanentState() {
+                if (typeof state === 'undefined') return;
+                const payload = {};
+                SYNC_KEYS.forEach(k => { if (state[k] !== undefined) payload[k] = state[k]; });
+                try { localStorage.setItem('bds_portal_state_v1', JSON.stringify(state)); } catch(e) {}
+                try {
+                    await fetch('/api/sync-state', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ state: payload })
+                    });
+                } catch (e) {
+                    console.warn('Sync push failed:', e);
+                }
+            }
+
+            window.addEventListener('load', () => {
+                pullPermanentState();
+                if (typeof window.saveState === 'function' && !window._syncWrapped) {
+                    window._syncWrapped = true;
+                    const origSave = window.saveState;
+                    window.saveState = function() {
+                        const r = origSave.apply(this, arguments);
+                        pushPermanentState();
+                        return r;
+                    };
+                }
+            });
+            window.pushPermanentState = pushPermanentState;
+        })();
+    </script>
 </body>
 </html>
 
